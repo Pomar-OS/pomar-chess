@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Xadrez
+Name[en]=Chess
+GenericName=Xadrez
+Comment=Jogue xadrez contra o computador ou contra outra pessoa no mesmo computador
+Exec=macbook-xadrez %f
+Icon=macbook-xadrez
+Terminal=false
+Categories=Game;BoardGame;Qt;
+MimeType=application/x-chess-pgn;application/vnd.chess-pgn;
+Keywords=xadrez;chess;tabuleiro;pgn;stockfish;jogo;
+StartupWMClass=macbook-xadrez
+Actions=novo;
+
+[Desktop Action novo]
+Name=Novo Jogo
+Exec=macbook-xadrez --novo
