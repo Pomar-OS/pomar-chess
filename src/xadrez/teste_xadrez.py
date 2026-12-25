@@ -414,6 +414,10 @@ def interface_monta_e_joga():
                      ('Pedir Dica', 'Ctrl+Shift+H'), ('Girar Tabuleiro', 'Ctrl+R'),
                      ('Mostrar Registro de Lances', 'Ctrl+L'), ('Salvar', 'Ctrl+S'), ('Abrir…', 'Ctrl+O')):
         igual(atalhos.get(nome), at, nome)
+    # ⌘⇧C/⌘V também como o keyd os entregaria pela camada [cmd] (Ctrl+Shift+Insert, Shift+Insert)
+    todos = {a.text(): [k.toString() for k in a.shortcuts()] for a in j.actions()}
+    igual(todos['Copiar FEN'], ['Ctrl+Shift+C', 'Ctrl+Shift+Ins'])
+    igual(todos['Colar Posição ou Partida'], ['Ctrl+V', 'Shift+Ins'])
     j.alternar_registro()
     assert not j.painel.isVisible()
     j.alternar_registro()
