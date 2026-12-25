@@ -36,6 +36,12 @@ try:
     import marca
 except ImportError:
     marca = None
+try:
+    import som                        # comum/som.py: sons do sistema (Ajustes ▸ Som)
+except ImportError:
+    som = None
+if som:
+    som.ligar_beep()                  # QApplication.beep() toca o som de alerta escolhido
 
 from PyQt5.QtCore import (QEasingCurve, QFileSystemWatcher, QObject, QPoint, QPointF, QPropertyAnimation,  # noqa
                           QRectF, QSize, QStandardPaths, QTimer, QVariantAnimation, Qt, pyqtSignal)
@@ -1261,6 +1267,9 @@ class Xadrez(QMainWindow):
             self.tempos[vez] += self.incremento
         self.mensagem = ''
         self.tab.definir(self.partida.pos, l, antes if animar else None)
+        if som is not None:                     # peça na casa (quando a animação termina): captura e xeque à parte
+            nome = 'chess-check' if san[-1:] in '+#' else ('chess-capture' if 'x' in san else 'chess-move')
+            QTimer.singleShot(220 if animar else 0, lambda n=nome: som.tocar(n))
         if self.a_narrar.isChecked():
             falar(fala_do_lance(san))
         self.atualizar()
